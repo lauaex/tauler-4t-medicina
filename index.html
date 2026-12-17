@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>El meu tauler d’estudi · 4t Medicina</title>
+<meta name="claude:search" content="Tauler d’estudi per a Medicina amb targetes de repàs espaiat, mode test de 4 opcions, targetes rebels, sobres Obre quan amb missatges personals, Pomodoro i calendari d’exàmens.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf2f8;--card:#ffffff;--ink:#143852;--mute:#55768f;--line:#c9dceb;
+  --blue:#2b7bbb;--blue-soft:rgba(43,123,187,.12);
+  --acc:#e5a922;--acc-soft:rgba(229,169,34,.18);--accink:#3a2800;
+  --bad:#cf5650;--good:#248f6b;--shadow:0 8px 24px rgba(20,56,82,.07);
+  --fc-front:linear-gradient(145deg,#ffffff 0%,#f0f7fc 100%);
+  --fc-back:linear-gradient(145deg,#e3f6ee 0%,#cfeee1 100%);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1b29;--card:#13273a;--ink:#e5f1fa;--mute:#8ba9c2;--line:#223e59;
+    --blue:#58a6ff;--blue-soft:rgba(88,166,255,.15);
+    --acc:#f0b83a;--acc-soft:rgba(240,184,58,.18);--accink:#2b1d00;
+    --bad:#e57b75;--good:#4cd1a1;--shadow:0 8px 24px rgba(0,0,0,.32);
+    --fc-front:linear-gradient(145deg,#173047 0%,#112334 100%);
+    --fc-back:linear-gradient(145deg,#143b34 0%,#0f2e28 100%)
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1b29;--card:#13273a;--ink:#e5f1fa;--mute:#8ba9c2;--line:#223e59;
+  --blue:#58a6ff;--blue-soft:rgba(88,166,255,.15);
+  --acc:#f0b83a;--acc-soft:rgba(240,184,58,.18);--accink:#2b1d00;
+  --bad:#e57b75;--good:#4cd1a1;--shadow:0 8px 24px rgba(0,0,0,.32);
+  --fc-front:linear-gradient(145deg,#173047 0%,#112334 100%);
+  --fc-back:linear-gradient(145deg,#143b34 0%,#0f2e28 100%)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Figtree,system-ui,sans-serif;transition:background .25s,color .25s}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.35rem);line-height:1.15}
+h2{font-size:1.22rem}
+
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.header-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#nota{margin:8px 0 0;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:9px 14px;border-radius:12px;max-width:64ch;box-shadow:var(--shadow);transition:transform .2s}
+
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:880px){.grid{grid-template-columns:1.35fr 1fr}.hero{grid-row:span 2}}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.hero{border-width:2px;border-color:var(--acc);border-top-width:4px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 13px;min-height:40px;transition:transform .12s,background .15s,border-color .15s}
+button:hover{border-color:var(--blue);background:var(--blue-soft)}
+button:active{transform:scale(.97)}
+button.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+button.p:hover{filter:brightness(1.04);background:var(--acc)}
+button.good{background:var(--good);color:#fff;border-color:var(--good);font-weight:600}
+button.good:hover{filter:brightness(1.05);background:var(--good)}
+button.bad{background:var(--bad);color:#fff;border-color:var(--bad);font-weight:600}
+button.bad:hover{filter:brightness(1.05);background:var(--bad)}
+button.sm{min-height:32px;padding:4px 10px;font-size:.85rem}
+button.active{background:var(--blue-soft);border-color:var(--blue);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+textarea{resize:vertical;min-height:60px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input,.row>select{flex:1 1 130px;width:auto}
+.stats{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+
+/* Flashcards dinàmiques amb pila 3D i canvi de color (Blau/Groc -> Verd) */
+.scene{perspective:1200px;margin:10px 0 22px;position:relative;padding-bottom:10px}
+.stack-bg{position:absolute;inset:8px 10px 2px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:transform .3s ease;pointer-events:none}
+.stack-bg.s2{inset:14px 20px -4px;opacity:.55}
+.scene:hover .stack-bg.s1{transform:translateY(3px) rotate(1deg)}
+.scene:hover .stack-bg.s2{transform:translateY(6px) rotate(-1.2deg)}
+
+.flashcard{position:relative;width:100%;min-height:210px;transition:transform .65s cubic-bezier(.34,1.56,.64,1);transform-style:preserve-3d;cursor:pointer;z-index:2}
+.scene:hover .flashcard:not(.flipped){transform:translateY(-4px) rotateX(2deg)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.scene:hover .flashcard.flipped{transform:rotateY(180deg) translateY(-4px)}
+
+.flashcard.slide-right{animation:slideRight .34s cubic-bezier(.4,0,.2,1) forwards}
+.flashcard.slide-left{animation:slideLeft .34s cubic-bezier(.4,0,.2,1) forwards}
+.flashcard.card-enter{animation:cardEnter .38s cubic-bezier(.22,1,.36,1) backwards}
+
+@keyframes slideRight{to{transform:rotateY(180deg) translateX(-115%) rotate(-8deg);opacity:0}}
+@keyframes slideLeft{to{transform:rotateY(180deg) translateX(115%) rotate(8deg);opacity:0}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.face{position:relative;width:100%;min-height:210px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(20,56,82,.09);font-size:1.14rem}
+.face.front{background:var(--fc-front);border-top:5px solid var(--acc)}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg);overflow-y:auto;justify-content:flex-start;background:var(--fc-back);border-color:var(--good);border-top:5px solid var(--good)}
+
+.face-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.face-meta{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flip-hint{font-size:.78rem;color:var(--mute);display:inline-flex;align-items:center;gap:4px}
+.tag{display:inline-block;font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--blue-soft);color:var(--ink)}
+.face.back .tag{background:rgba(36,143,107,.18)}
+.face small{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tip{font-size:.92rem;color:var(--ink);background:rgba(255,255,255,.65);border-left:3px solid var(--good);padding:7px 11px;border-radius:0 8px 8px 0;margin-top:4px}
+:root[data-theme="dark"] .tip{background:rgba(0,0,0,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tip{background:rgba(0,0,0,.22)}}
+
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--mute);font-weight:500;user-select:none}
+summary:hover{color:var(--ink)}
+
+/* Claude guide box */
+.claude-box{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:13px;display:grid;gap:9px}
+.steps{margin:0;padding-left:18px;font-size:.88rem;color:var(--ink);display:grid;gap:5px}
+.steps li{display:list-item;border:0;padding:0}
+.prompt-preview{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--mute);white-space:pre-wrap;margin:0}
+
+/* Card manager list */
+.c-item{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:8px;font-size:.92rem}
+.c-item-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+
+/* Pomodoro */
+.timer{font-family:"Young Serif",serif;font-size:3.2rem;text-align:center;margin:4px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--blue)}
+.mode{text-align:center;color:var(--mute);margin:0;font-weight:500}
+
+/* Exams & Calendar */
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+li span{flex:1}
+li .x{min-height:32px;padding:4px 9px;color:var(--mute)}
+.ex-meta{display:block;font-size:.82rem;color:var(--mute)}
+.days{font-weight:600;white-space:nowrap;font-size:.88rem;padding:3px 9px;border-radius:8px;background:var(--blue-soft);color:var(--ink)}
+.days.urgent{background:rgba(207,86,80,.16);color:var(--bad)}
+.days.soon{background:var(--acc-soft);color:var(--ink)}
+
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.84rem;width:100%}
+.cal-dow{color:var(--mute);font-weight:600;padding-bottom:4px;font-size:.78rem}
+.cal-day{height:36px;width:100%;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--bg);user-select:none}
+.cal-day.empty{background:transparent}
+.cal-day.today{outline:2px solid var(--blue);font-weight:700}
+.cal-day.has-ex{background:var(--acc);color:var(--accink);font-weight:700;cursor:pointer}
+.cal-day.has-ex:hover{filter:brightness(1.05)}
+.cal-detail{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--acc-soft);border-left:3px solid var(--acc);font-size:.88rem}
+
+/* Goals & Plan */
+li input[type=checkbox]{width:21px;height:21px;accent-color:var(--good);cursor:pointer}
+.done{text-decoration:line-through;color:var(--mute)}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--good));width:0;transition:width .35s ease}
+.empty{color:var(--mute);margin:10px 0 0;font-size:.94rem}
+.toast{font-family:"Young Serif",serif;font-size:1.25rem;text-align:center;padding:24px 12px;background:var(--bg);border-radius:14px;border:1px dashed var(--good)}
+
+.grid>[hidden]{display:none!important}
+ol.how{margin:10px 0;padding-left:1.3em}
+ol.how li{display:list-item;border:0;padding:3px 0}
+.grid>[data-tab]{display:none}
+body[data-tab="avui"] .grid>[data-tab="avui"],body[data-tab="pla"] .grid>[data-tab="pla"],body[data-tab="memo"] .grid>[data-tab="memo"],body[data-tab="test"] .grid>[data-tab="test"],body[data-tab="casos"] .grid>[data-tab="casos"]{display:block}
+body[data-tab="avui"] .grid>.kpis{display:grid}
+.tabs{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto}
+.tabs button{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 16px;border-radius:99px}
+.tabs .ic{font-size:1.15rem}
+.kpis{gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.kv{display:block;font-family:"Young Serif",Georgia,serif;font-size:1.6rem;line-height:1.2}
+.kl{color:var(--mute);font-size:.82rem}
+.pl{list-style:none;margin:10px 0 0;padding:0}
+.pl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pl li span{flex:1}.pl input[type=checkbox]{width:22px;height:22px;accent-color:var(--good);flex:none}
+.pdone{text-decoration:line-through;color:var(--mute)}
+.cs-tip{border-left:3px solid var(--acc);background:var(--acc-soft);padding:8px 12px;border-radius:8px;margin-top:10px;font-size:.95rem}
+@media(max-width:760px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;overflow:visible}
+  .tabs button{flex:1;flex-direction:column;gap:2px;font-size:.72rem;border:0;padding:6px 2px;min-height:52px;border-radius:12px}
+  .tabs .ic{font-size:1.35rem}
+  main{padding-bottom:110px}
+}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;white-space:normal;line-height:1.35}
+.opt:disabled{opacity:1;cursor:default}.opt.ok{background:var(--good);color:#fff;border-color:var(--good)}.opt.ko{background:var(--bad);color:#fff;border-color:var(--bad)}
+.so-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.so{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;text-align:center;white-space:normal;min-height:96px}
+.so.glow{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 3px var(--acc-soft)}
+.letter{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--acc-soft);border-left:4px solid var(--acc);font-size:1.05rem;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+
+/* Confetti */
+.confetti{position:fixed;top:-10px;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1 id="salut"></h1>
+    <p id="nota"></p>
+  </div>
+  <div class="header-tools">
+    <button class="sm" id="help-btn" title="Com funciona">? Ajuda</button>
+    <button class="sm" id="theme-btn" title="Canviar tema clar/fosc">🌓 Tema</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Seccions">
+  <button data-t="avui"><span class="ic">🏠</span><span>Avui</span></button>
+  <button data-t="pla"><span class="ic">📅</span><span>Calendari</span></button>
+  <button data-t="memo"><span class="ic">🧠</span><span>Memòria</span></button>
+  <button data-t="test"><span class="ic">📝</span><span>Tests</span></button>
+  <button data-t="casos"><span class="ic">🩺</span><span>Casos</span></button>
+</nav>
+
+<div class="grid">
+
+<!-- BENVINGUDA / AJUDA -->
+<section class="card" id="welcome" data-tab="avui" hidden style="grid-column:1/-1;border-top-color:var(--acc)" aria-labelledby="hw">
+  <h2 id="hw">👋 Com funciona això?</h2>
+  <ol class="how">
+    <li><strong>🏠 Avui</strong>: el pla del dia, calculat amb els teus exàmens, el Pomodoro i els sobres.</li>
+    <li><strong>📅 Calendari</strong>: exàmens, calendari, objectius de la setmana i còpia de seguretat local.</li>
+    <li><strong>🧠 Memòria</strong>: targetes numerades per assignatura amb repàs espaiat i «rebels» per posar-hi un truc.</li>
+    <li><strong>📝 Tests</strong>: preguntes de 4 opcions a partir de les teves targetes; les fallades tornen al repàs.</li>
+    <li><strong>🩺 Casos</strong>: pacients per practicar el diagnòstic i l’actuació, i crear-ne de nous amb Claude Pro.</li>
+  </ol>
+  <p class="stats" style="margin:8px 0 12px">A les targetes, respon sincer: «Em costa» (1) o «Ho sabia» (2). Les dades es guarden localment en aquest dispositiu i es poden exportar o importar amb un fitxer.</p>
+  <button class="p" id="welcome-ok">Entès, comencem!</button>
+</section>
+
+<!-- KPIs -->
+<section class="kpis" id="kpis" data-tab="avui" style="grid-column:1/-1" aria-label="Resum"></section>
+
+<!-- PLA D'AVUI -->
+<section class="card" data-tab="avui" aria-labelledby="hpl" style="border-top-color:var(--acc)">
+  <div class="card-head">
+    <h2 id="hpl">📋 Pla d’avui</h2>
+    <label style="font-size:.85rem;color:var(--mute)">Pomodoros/dia <select id="pl-blocks" style="width:auto;padding:4px 8px"><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
+  </div>
+  <div class="bar"><i id="pl-bar"></i></div>
+  <p class="stats" id="pl-sum" style="margin:0"></p>
+  <ul id="pl-list" class="pl"></ul>
+  <p class="stats" style="margin:10px 0 0">El pla es calcula sol a partir dels exàmens: com més a prop, més temps i més pràctica. És una guia, no una obligació.</p>
+</section>
+
+<!-- POMODORO -->
+<section class="card" data-tab="avui" aria-labelledby="hp">
+  <div class="card-head">
+    <h2 id="hp">Pomodoro</h2>
+    <div class="row" style="gap:4px">
+      <button class="sm active" data-p="25,5">25/5</button>
+      <button class="sm" data-p="50,10">50/10</button>
+      <button class="sm" id="p-custom">Personalitzat</button>
+      <span id="p-cf" style="display:none;gap:6px;align-items:center">
+        <input id="p-f" type="number" min="1" max="180" style="width:64px" aria-label="Minuts de concentració"> /
+        <input id="p-b" type="number" min="1" max="60" style="width:64px" aria-label="Minuts de descans">
+        <button class="sm p" id="p-ok">OK</button>
+      </span>
+    </div>
+  </div>
+  <p class="mode" id="mode">Concentració · 25 min</p>
+  <div class="timer" id="clock">25:00</div>
+  <div class="row" style="justify-content:center">
+    <button class="p" id="go">Començar</button>
+    <button id="rs">Reiniciar</button>
+    <button id="noise-btn" title="So ambient de concentració">🎧 So ambient</button>
+  </div>
+  <p class="stats" style="text-align:center;margin:10px 0 0" id="pc"></p>
+</section>
+
+<!-- SOBRES OBRE QUAN... -->
+<section class="card" data-tab="avui" style="grid-column:1/-1" aria-labelledby="hso">
+  <h2 id="hso">💌 Sobres</h2>
+  <p class="stats" style="margin-top:6px">Un sobre per a cada moment. Obre’l quan toqui.</p>
+  <div class="so-grid" id="so-grid"></div>
+  <div id="so-letter"></div>
+</section>
+
+<!-- EXÀMENS -->
+<section class="card" data-tab="pla" aria-labelledby="he">
+  <div class="card-head">
+    <h2 id="he">Exàmens · 4t Medicina</h2>
+    <div class="row" style="gap:4px">
+      <button class="sm active" id="v-list">Llista</button>
+      <button class="sm" id="v-cal">Calendari</button>
+    </div>
+  </div>
+  <div id="ex-list-view">
+    <div class="row">
+      <input id="en" placeholder="Assignatura (ex.: Cardiologia)">
+      <input id="ed" type="date" aria-label="Data" style="flex:0 1 142px">
+      <input id="eh" placeholder="Hora / Aula (opc.)" style="flex:1 1 120px">
+      <button id="ea">Afegir</button>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--mute);cursor:pointer">
+        <input type="checkbox" id="hide-past" checked style="width:auto"> Amaga exàmens ja fets
+      </label>
+      <button class="sm" id="reset-ex-4t" title="Carrega el calendari oficial de 4t">↻ Carregar exàmens 4t</button>
+    </div>
+    <ul id="el"></ul>
+  </div>
+  <div id="ex-cal-view" style="display:none"></div>
+</section>
+
+<!-- OBJECTIUS DE LA SETMANA -->
+<section class="card" data-tab="pla" aria-labelledby="hg">
+  <div class="card-head">
+    <h2 id="hg">Objectius de la setmana</h2>
+    <button class="sm" id="gr">Netejar completats</button>
+  </div>
+  <div class="bar"><i id="gb"></i></div>
+  <p class="stats" id="gs" style="margin:0"></p>
+  <div class="row" style="margin-top:8px">
+    <input id="gn" placeholder="Nou objectiu (ex.: Repassar arítmies de Cardiologia)">
+    <button class="p" id="ga">Afegir</button>
+  </div>
+  <ul id="gl"></ul>
+</section>
+
+<!-- CÒPIA DE SEGURETAT LOCAL -->
+<section class="card" data-tab="pla" style="grid-column:1/-1" aria-labelledby="hs">
+  <details style="margin:0;border:0;padding:0">
+    <summary>💾 Còpia de seguretat local (.json)</summary>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <p class="stats" style="margin:0">Les dades es guarden només en aquest navegador. Pots descarregar una còpia en fitxer (.json) per fer-ne respatller o passar-la a un altre dispositiu.</p>
+      <div class="row">
+        <button class="sm p" id="exp-json">⬇ Descarregar còpia (.json)</button>
+        <button class="sm" id="imp-json-btn">⬆ Carregar còpia (.json)</button>
+        <input type="file" id="imp-json-file" accept=".json" style="display:none">
+      </div>
+      <p class="stats" id="bk-msg" style="margin:0" aria-live="polite"></p>
+    </div>
+  </details>
+</section>
+
+<!-- TARGETES DE MEMÒRIA -->
+<section class="card hero" data-tab="memo" aria-labelledby="hf">
+  <div class="card-head">
+    <h2 id="hf">Targetes de memòria</h2>
+    <select id="subj-filter" aria-label="Filtrar per assignatura" style="width:auto;min-width:175px;padding:5px 10px;font-size:.9rem"></select>
+  </div>
+  <p class="stats" id="stats"></p>
+  <p class="stats" id="ex-note" style="display:none"><span id="ex-n"></span><button class="sm" id="ex-del">Esborrar exemples</button></p>
+  <div id="rev"></div>
+
+  <details>
+    <summary>+ Crear targetes amb Claude o afegir-ne a mà</summary>
+    <div style="display:grid;gap:12px;margin-top:12px">
+      <div>
+        <label for="card-subj" style="display:block;font-size:.85rem;color:var(--mute);margin-bottom:4px">1. Tria l'assignatura on es desaran les targetes:</label>
+        <select id="card-subj"></select>
+      </div>
+
+      <!-- GUIA I IMPORTACIÓ AMB CLAUDE -->
+      <div class="claude-box">
+        <strong>🤖 Com generar targetes automàticament amb Claude</strong>
+        <ol class="steps">
+          <li>Copia aquesta instrucció i enganxa-la a <strong>Claude</strong> juntament amb el PDF dels teus apunts (o crea un <em>Projecte</em> a Claude amb aquesta instrucció fixa i només hauràs d'arrossegar-hi els PDFs!):</li>
+        </ol>
+        <pre class="prompt-preview" id="claude-prompt-box">Actua com a professor de 4t de Medicina. A partir dels apunts adjunts, crea 15 flashcards clíniques d'alt rendiment. Escriu NOMÉS una targeta per línia amb aquest format exacte (sense títols, numeració ni negretes):
+pregunta;resposta;regla mnemotècnica o truc curt</pre>
+        <div class="row">
+          <button class="sm p" id="copy-claude-prompt">📋 Copiar instrucció per a Claude</button>
+          <span id="copy-prompt-msg" style="font-size:.82rem;color:var(--good);font-weight:600"></span>
+        </div>
+        <ol class="steps" start="2">
+          <li>Copia la resposta que et doni Claude, enganxa-la aquí sota i clica <strong>Importar targetes</strong>:</li>
+        </ol>
+        <textarea id="imp" style="min-height:95px" placeholder="Enganxa aquí les línies que t'ha generat Claude (ex: Tríada de Beck;Hipotensió, ingurgitació jugular i tons apagats;Taponament cardíac)"></textarea>
+        <button class="p" id="impb">Importar targetes de Claude</button>
+        <p class="stats" id="impm" style="margin:0" aria-live="polite"></p>
+      </div>
+
+      <details style="margin-top:2px">
+        <summary>✍️ O bé afegeix una targeta manualment d'una en una</summary>
+        <div style="display:grid;gap:8px;margin-top:10px">
+          <textarea id="q" placeholder="Pregunta (ex.: Signe d'auscultació típic de l'estenosi aòrtica?)"></textarea>
+          <textarea id="a" placeholder="Resposta (ex.: Buf sistòlic ejectiu en focus aòrtic irradiat a caròtides)"></textarea>
+          <input id="m" placeholder="Truc per recordar-ho (opcional)">
+          <button id="add">Desar targeta manual</button>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details id="manage-det">
+    <summary>Gestionar i cercar targetes</summary>
+    <div style="margin-top:10px">
+      <input id="search-cards" placeholder="Cerca per pregunta, resposta o assignatura...">
+      <div id="cards-list" style="max-height:280px;overflow-y:auto;margin-top:6px"></div>
+    </div>
+  </details>
+</section>
+
+<!-- TARGETES REBELS -->
+<section class="card" data-tab="memo" aria-labelledby="hr">
+  <div class="card-head">
+    <h2 id="hr">🔥 Targetes rebels</h2>
+    <button class="sm" id="rb-toggle-done" style="display:none"></button>
+  </div>
+  <p class="stats" id="rb-info" style="margin-top:6px"></p>
+  <div id="rb-list"></div>
+</section>
+
+<!-- MODE TEST -->
+<section class="card" data-tab="test" style="grid-column:1/-1" aria-labelledby="ht">
+  <div class="card-head">
+    <h2 id="ht">📝 Mode test</h2>
+    <div class="row">
+      <select id="t-subj" aria-label="Assignatura del test" style="width:auto;min-width:175px"></select>
+      <select id="t-n" style="width:auto" aria-label="Nombre de preguntes">
+        <option value="5">5 preguntes</option>
+        <option value="10" selected>10 preguntes</option>
+        <option value="20">20 preguntes</option>
+      </select>
+      <button class="p" id="t-go">Començar test</button>
+    </div>
+  </div>
+  <p class="stats">Preguntes de 4 opcions fetes amb les teves targetes. Les que fallis tornen al repàs.</p>
+  <div id="t-box"></div>
+</section>
+
+<!-- CASOS CLÍNICS -->
+<section class="card" data-tab="casos" style="grid-column:1/-1" aria-labelledby="hc">
+  <div class="card-head">
+    <h2 id="hc">🩺 Casos clínics</h2>
+    <div class="row"><button class="p" id="cs-rand">🎲 Cas aleatori</button></div>
+  </div>
+  <p class="stats">Un pacient, dues decisions: diagnòstic i actuació. Raonar el cas és més útil que memoritzar-lo.</p>
+  <div id="cs-box"></div>
+
+  <details>
+    <summary>+ Crear casos clínics amb Claude Pro</summary>
+    <div style="display:grid;gap:12px;margin-top:12px">
+      <div>
+        <label for="cs-subj" style="display:block;font-size:.85rem;color:var(--mute);margin-bottom:4px">1. Tria l'assignatura del cas:</label>
+        <select id="cs-subj"></select>
+      </div>
+
+      <div class="claude-box">
+        <strong>🤖 Instruccions per fer casos clínics a Claude Pro</strong>
+        <ol class="steps">
+          <li>Obre <strong>Claude Pro</strong> (idealment dins d’un <em>Projecte</em> amb els apunts o guies de 4t, o adjuntant el PDF del tema).</li>
+          <li>Copia aquesta instrucció, indica-hi l’assignatura i el tema/patologia que vulguis practicar, i enganxa-la a Claude:</li>
+        </ol>
+        <pre class="prompt-preview" id="claude-case-prompt-box">Actua com a professor de 4t de Medicina a Catalunya. Crea UN cas clínic realista d'aquesta assignatura i tema, segons guies clíniques actuals i sense dosis exactes.
+Respon NOMÉS amb un JSON vàlid (sense blocs de codi ``` ni text extra) amb aquest format exacte:
+{"s":"Nom de l'assignatura","h":"resum d'una línia del pacient","c":"cas de 3 a 5 frases amb edat, sexe, símptomes, exploració i proves","q1":"Quin és el diagnòstic més probable?","o1":["opció correcta","distractor 1","distractor 2","distractor 3"],"r1":"explicació breu de per què és correcta i per què es descarten la resta","q2":"Quina és l'actuació prioritària?","o2":["opció correcta","distractor 1","distractor 2","distractor 3"],"r2":"explicació breu de l'actuació","k":"punt clau en una frase"}
+
+Important: la primera opció d'o1 i o2 ha de ser sempre la correcta (la pàgina ja les barrejarà). Tot en català.</pre>
+        <div class="row">
+          <button class="sm p" id="copy-case-prompt">📋 Copiar instrucció de cas</button>
+          <span id="copy-case-msg" style="font-size:.82rem;color:var(--good);font-weight:600"></span>
+        </div>
+        <ol class="steps" start="3">
+          <li>Si vols diversos casos seguits, demana-li <em>«Fes-me’n 3 més amb el mateix format JSON»</em> i enganxa aquí un JSON per línia o un array <code>[...]</code>.</li>
+          <li>Enganxa aquí la resposta de Claude i clica <strong>Importar cas(os)</strong>:</li>
+        </ol>
+        <textarea id="cs-imp" style="min-height:110px" placeholder='Enganxa aquí el JSON que t’ha generat Claude (ex: {"s":"Cardiologia","h":"...","c":"...","q1":"...","o1":["...","...","...","..."],"r1":"...","q2":"...","o2":["...","...","...","..."],"r2":"...","k":"..."})'></textarea>
+        <button class="p" id="cs-imp-btn">Importar cas(os) de Claude</button>
+        <p class="stats" id="cs-imp-msg" style="margin:0" aria-live="polite"></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+</div>
+</main>
+
+<script>
+/* ===== Personalitza aquí ===== */
+var NOM = "Dani";
+var DE = "🦖";
+
+var MISSATGES = [
+  "holaa petit comencem a tope tu pots!",
+  "ho estàs fent suuuuper bé, el millor!",
+  "testimu molt danii <3",
+  "eee estàs molt in segueix",
+  "OEEE OEOEOE daleeee",
+  "guapisssim vas super!!",
+  "futur doctorasso, un pas més a prop!",
+  "quina màquina d'estudiar, descans merescut!",
+  "epep, portes molta estona estudiant, has menjat alguna cosa?",
+  "confio molt en tu petit ho aconseguiràs!!!"
+];
+
+var SOBRES = [
+  {ico:"📚", t:"tens un examen demà", k:"dema", txt:"Petit, respira. Ja has fet tot el que podies fer fins ara, i això és molt. Repassa només el més important, menja bé i dorm. Demà entres amb calma i ho dones tot. Confio en tu moltíssim. Testimu!"},
+  {ico:"🫠", t:"estàs saturat", txt:"Para. Ara mateix. Aixeca’t, beu aigua i surt a respirar cinc minuts. No ets una màquina i no cal que ho siguis. Després ho tornem a agafar i ho farem millor, ho prometo."},
+  {ico:"😴", t:"no tens ganes d’estudiar", txt:"Ho entenc, a tothom li passa. Només et demano un pomodoro, 25 minuts i prou. Si després vols parar, para sense culpa. Normalment el més difícil és començar. Tu pots!"},
+  {ico:"💔", t:"t’ha sortit malament", txt:"Ei, vine aquí. Un examen no et defineix, ni a tu ni al metge que seràs. Pots estar trist una estona, és normal. Quan estiguis a punt mirem què ha passat i ho fem plegats. Et vull igual."},
+  {ico:"🎉", t:"has acabat un examen", k:"fet", txt:"ESTÀ FET!!! OEEE OEOEOE! Avui no toca res més: descansa, celebra-ho i deixa’m que et convidi a alguna cosa que t’agradi. Estic orgullosíssima de tu."}
+];
+
+var ASSIGNATURES_4T = [
+  "General",
+  "Cardiologia",
+  "Pneumologia",
+  "Oftalmologia Clínica",
+  "Cirurgia Ortopèdica i Traumatologia",
+  "Reumatologia",
+  "Otorrinolaringologia",
+  "Obstetrícia i Ginecologia",
+  "Digestiu",
+  "Hematologia",
+  "Cirurgia",
+  "Nefrologia",
+  "Urologia",
+  "AIM IV",
+  "Anestesiologia (OP)",
+  "Perinatologia (OP)"
+];
+
+/* Exàmens oficials de 4t de Medicina (UAB Parc Taulí - Curs 2026-2027) */
+var EXAMS_4T_OFICIALS = [
+  {id:"ex-card-1", n:"Cardiologia (Gen/Feb)", d:"2026-12-17", info:"09:00 · A1-A2-A4"},
+  {id:"ex-ofta-1", n:"Oftalmologia Clínica (Gen/Feb)", d:"2026-12-21", info:"09:00 · A1-A2-A4"},
+  {id:"ex-reu-fin", n:"Reumatologia (Final)", d:"2027-01-07", info:""},
+  {id:"ex-reu-1",  n:"Reumatologia (Gen/Feb)", d:"2027-01-11", info:"15:00 · A1-A2-A4"},
+  {id:"ex-trau-1", n:"Cirurgia Ortopèdica i Traumatologia (Gen/Feb)", d:"2027-01-13", info:"15:00 · A1-A2-A3"},
+  {id:"ex-anes-1", n:"Anestesiologia OP (Gen/Feb)", d:"2027-01-15", info:"15:00 · A2"},
+  {id:"ex-obs-ac", n:"Obstetrícia i Ginecologia (AC)", d:"2027-01-19", info:"15:00 · A1-A2-A4"},
+  {id:"ex-cir-ac", n:"Cirurgia (AC)", d:"2027-03-17", info:"15:00 · A1-A4 / Sim 1"},
+  {id:"ex-orl-ac", n:"Otorrinolaringologia Clínica (AC)", d:"2027-03-31", info:"15:00 · A1-A2-A3"},
+  {id:"ex-aim-ac", n:"AIM IV (AC)", d:"2027-03-31", info:"15:00 · A1-A2-A3"},
+  {id:"ex-dig-ac", n:"Digestiu (AC)", d:"2027-04-07", info:"15:00 · A1-A2-SEM A"},
+  {id:"ex-obs-2",  n:"Obstetrícia i Ginecologia (Maig/Juny)", d:"2027-05-19", info:"15:00 · A1-A2"},
+  {id:"ex-uro-2",  n:"Urologia (Maig/Juny)", d:"2027-05-21", info:"15:00 · A1-A2-A3"},
+  {id:"ex-orl-2",  n:"Otorrinolaringologia Clínica (Maig/Juny)", d:"2027-05-24", info:"15:00 · A1-A2-A3"},
+  {id:"ex-aim-2",  n:"AIM IV (Maig/Juny)", d:"2027-05-24", info:"15:00 · A1-A2-A3"},
+  {id:"ex-peri-2", n:"Perinatologia OP (Maig/Juny)", d:"2027-05-26", info:"09:00 · A2"},
+  {id:"ex-hema-2", n:"Hematologia (Maig/Juny)", d:"2027-05-28", info:"09:00 · A1-A2-A3"},
+  {id:"ex-dig-2",  n:"Digestiu (Maig/Juny)", d:"2027-06-01", info:"15:00 · A1-A2"},
+  {id:"ex-nefr-2", n:"Nefrologia (Maig/Juny)", d:"2027-06-04", info:"15:00 · A1-A2-A3"}
+];
+
+/* Targetes d'exemple de 4t de Medicina */
+var CARDS_EXEMPLE = [
+  {id:"demo-1", subj:"Cardiologia", q:"Tríada de Beck en el taponament cardíac?", a:"Hipotensió arterial, ingurgitació jugular i tons cardíacs apagats.", m:"HIT: Hipotensió, Ingurgitació, Tons apagats", box:0, due:"2026-01-01"},
+  {id:"demo-2", subj:"Cardiologia", q:"Quin és el tractament d'elecció per frenar la resposta ventricular en una FA aguda amb inestabilitat hemodinàmica?", a:"Cardioversió elèctrica sincronitzada urgent.", m:"Inestable = Xoc elèctric immediat", box:0, due:"2026-01-01"},
+  {id:"demo-3", subj:"Cirurgia Ortopèdica i Traumatologia", q:"Quina estructura es lesiona amb més freqüència en una luxació anterior d'espatlla (lesió de Bankart)?", a:"El rodet glenoïdal (labrum) anteroinferior.", m:"Bankart = baix i davant (anteroinferior)", box:0, due:"2026-01-01"},
+  {id:"demo-4", subj:"Oftalmologia Clínica", q:"Clínica típica del glaucoma agut d'angle tancat?", a:"Ull vermell molt dolorós, midriasi mitjana arreactiva, còrnia edematosa i visió d'halos.", m:"Ull dur com una pedra + pupil·la dilatada fixa", box:0, due:"2026-01-01"},
+  {id:"demo-5", subj:"Reumatologia", q:"Quin anticòs és més específic (tot i que menys sensible) en el Lupus Eritematós Sistèmic (LES)?", a:"Anti-Sm (Anti-Smith).", m:"Sm = Specific for Lupus", box:0, due:"2026-01-01"}
+];
+/* ============================= */
+
+var KEY = "tauler-med4-v3";
+var S = {
+  cards: CARDS_EXEMPLE.map(function(c){ var x = Object.assign({}, c); x.ex = true; return x; }),
+  exams: EXAMS_4T_OFICIALS.slice(),
+  goals: [],
+  customCases: [],
+  pomo: {d:"", n:0, fMin:25, bMin:5},
+  plan: {done:{}, blocks:6},
+  updatedAt: 0
+};
+
+try {
+  var raw = localStorage.getItem(KEY);
+  if (raw) {
+    var parsed = JSON.parse(raw);
+    S = Object.assign(S, parsed);
+    if (!Array.isArray(S.customCases)) S.customCases = [];
+    if (!S.pomo) S.pomo = {d:"", n:0, fMin:25, bMin:5};
+    if (!S.pomo.fMin) S.pomo.fMin = 25;
+    if (!S.pomo.bMin) S.pomo.bMin = 5;
+  }
+} catch(e) {}
+
+function $(i){ return document.getElementById(i); }
+function esc(t){ var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+var today = iso(new Date());
+function addDays(n){ var d = new Date(); d.setDate(d.getDate()+n); return iso(d); }
+function id(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+/* Tema clar/fosc */
+var savedTheme = localStorage.getItem("tauler-theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+$("theme-btn").onclick = function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  var next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("tauler-theme", next);
+};
+
+/* Guardat local i còpia de seguretat (.json) */
+function save(){
+  S.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+}
+
+$("exp-json").onclick = function(){
+  try {
+    var blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "tauler-dani-" + today + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    $("bk-msg").textContent = "✓ Còpia descarregada.";
+  } catch(e) {
+    $("bk-msg").textContent = "No s’ha pogut descarregar la còpia.";
+  }
+};
+$("imp-json-btn").onclick = function(){ $("imp-json-file").click(); };
+$("imp-json-file").onchange = function(ev){
+  var file = ev.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(reader.result);
+      if (data && Array.isArray(data.cards)) {
+        S = Object.assign(S, data);
+        if (!Array.isArray(S.customCases)) S.customCases = [];
+        save();
+        refreshAll();
+        $("bk-msg").textContent = "✓ Còpia carregada correctament.";
+      } else {
+        $("bk-msg").textContent = "El fitxer no conté dades vàlides.";
+      }
+    } catch(e) {
+      $("bk-msg").textContent = "El fitxer no és vàlid.";
+    }
+  };
+  reader.readAsText(file);
+};
+
+/* Salutació i missatges dinàmics */
+var h = new Date().getHours();
+$("salut").textContent = (h<13?"Bon dia":h<20?"Bona tarda":"Bona nit") + (NOM?", "+NOM:"") + "!";
+var msgIdx = Math.floor(Date.now()/864e5) % MISSATGES.length;
+function showMsg(newOne){
+  if (newOne) msgIdx = (msgIdx + 1 + Math.floor(Math.random()*(MISSATGES.length-1))) % MISSATGES.length;
+  $("nota").textContent = MISSATGES[msgIdx] + (DE ? " — " + DE : "");
+}
+showMsg(false);
+
+function celebrate(){
+  showMsg(true);
+  var colors = ["#2b7bbb","#e5a922","#248f6b","#58a6ff","#4cd1a1"];
+  for (var i=0; i<28; i++){
+    var c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = (Math.random()*0.4) + "s";
+    document.body.appendChild(c);
+    setTimeout(function(el){ el.remove(); }, 3000, c);
+  }
+}
+
+/* Inicialitzar selectors d'assignatures */
+function populateSubjects(){
+  var fSel = $("subj-filter"), tSel = $("t-subj"), cSel = $("card-subj"), csSel = $("cs-subj");
+  var curFilter = fSel.value || "ALL";
+  var curTestSubj = tSel.value || "ALL";
+  var allSubjHtml = '<option value="ALL">Totes les assignatures</option>' +
+    ASSIGNATURES_4T.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join("");
+  fSel.innerHTML = allSubjHtml;
+  fSel.value = curFilter;
+  tSel.innerHTML = allSubjHtml;
+  tSel.value = curTestSubj;
+
+  var subjOpts = ASSIGNATURES_4T.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join("");
+  cSel.innerHTML = subjOpts;
+  csSel.innerHTML = ASSIGNATURES_4T.filter(function(s){ return s !== "General"; }).map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join("");
+}
+populateSubjects();
+
+function copyTextWithMsg(sourceId, msgId){
+  var txt = $(sourceId).textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){
+      $(msgId).textContent = "✓ Copiat! Enganxa-ho a Claude.";
+      setTimeout(function(){ $(msgId).textContent = ""; }, 4000);
+    }).catch(function(){
+      $(msgId).textContent = "Selecciona el text del requadre i copia'l.";
+    });
+  } else {
+    $(msgId).textContent = "Selecciona el text del requadre i copia'l.";
+  }
+}
+
+/* Copiar instruccions per a Claude */
+$("copy-claude-prompt").onclick = function(){ copyTextWithMsg("claude-prompt-box", "copy-prompt-msg"); };
+$("copy-case-prompt").onclick = function(){ copyTextWithMsg("claude-case-prompt-box", "copy-case-msg"); };
+
+/* Targetes (Leitner: caixes 0..4 amb animacions fluides i numeració per assignatura) */
+var INT = [1, 2, 4, 9, 20], queue = [], cur = null, shown = false, feta = false, animIn = false;
+function filteredCards(){
+  var f = $("subj-filter").value;
+  return f === "ALL" ? S.cards : S.cards.filter(function(c){ return (c.subj || "General") === f; });
+}
+function dueList(){
+  return filteredCards().filter(function(c){ return c.due <= today; }).map(function(c){ return c.id; });
+}
+function startQueue(){ queue = dueList(); feta = false; next(); }
+function next(){
+  cur = null; shown = false; animIn = true;
+  while (queue.length && !cur){
+    var c = S.cards.find(function(x){ return x.id === queue[0]; });
+    queue.shift();
+    if (c) cur = c;
+  }
+  if (!cur && feta) celebrate();
+  renderRev();
+}
+
+function slideAndAdvance(dirClass, callback){
+  var fc = $("fc-box");
+  if (!fc){ callback(); return; }
+  fc.classList.add(dirClass);
+  setTimeout(callback, 300);
+}
+
+function renderRev(){
+  var pool = filteredCards();
+  var dom = pool.filter(function(c){ return c.box >= 3; }).length;
+  var pending = queue.length + (cur ? 1 : 0);
+  var fVal = $("subj-filter").value;
+  var subjLabel = fVal === "ALL" ? "Totes les assignatures" : fVal;
+  $("stats").textContent = subjLabel + " · " + pool.length + " targetes · " + dom + " ben apreses · " + pending + " per repassar avui";
+  var el = $("rev");
+  if (!pool.length){
+    el.innerHTML = '<p class="empty">Encara no hi ha targetes en aquesta assignatura. Obre l’apartat de sota per crear-ne amb Claude o a mà!</p>';
+    return;
+  }
+  if (!cur){
+    el.innerHTML = '<div class="toast">' + (feta ? "🎉 Repàs completat! Bona feina avui, " + NOM + "!" : "✨ Tot al dia! No tens cap targeta pendent ara mateix.") + '</div>';
+    return;
+  }
+  var subjPool = S.cards.filter(function(c){ return (c.subj || "General") === (cur.subj || "General"); });
+  var subjIdx = subjPool.findIndex(function(c){ return c.id === cur.id; });
+  var numBadge = '<span class="tag" style="background:var(--acc-soft);color:var(--ink)">#' + (subjIdx >= 0 ? subjIdx + 1 : 1) + '/' + subjPool.length + '</span>';
+  var subjTag = '<span class="tag">' + esc(cur.subj || "General") + '</span> ' + numBadge + ((cur.fails||0) >= 3 ? ' <span class="tag" style="background:var(--bad);color:#fff">🔥 Rebel</span>' : '') + (cur.ex ? ' <span class="tag">exemple</span>' : '');
+  var stackHtml = (pending > 2 ? '<div class="stack-bg s2"></div>' : '') + (pending > 1 ? '<div class="stack-bg s1"></div>' : '');
+  var fcClasses = 'flashcard' + (shown ? ' flipped' : '') + (animIn ? ' card-enter' : '');
+  animIn = false;
+
+  var t = '<div class="scene">' + stackHtml + '<div class="' + fcClasses + '" id="fc-box">' +
+    '<div class="face front"><div class="face-top"><div class="face-meta">' + subjTag + '</div><span class="flip-hint">↻ Clica o Espai</span></div><small>Pregunta</small><div>' + esc(cur.q) + '</div></div>' +
+    '<div class="face back"><div class="face-top"><div class="face-meta">' + subjTag + '</div><span class="flip-hint">✓ Resposta</span></div><div><strong>' + esc(cur.a) + '</strong></div>' +
+      (cur.m ? '<div class="tip">💡 ' + esc(cur.m) + '</div>' : '') +
+    '</div></div></div><div class="row">';
+
+  if (shown){
+    t += '<button class="bad" id="no" style="flex:1">1 · Em costa</button><button class="good" id="si" style="flex:1">2 · Ho sabia</button>';
+  } else {
+    t += '<button class="p" id="sh" style="width:100%">Mostrar la resposta</button>';
+  }
+  el.innerHTML = t + '</div>';
+
+  $("fc-box").onclick = function(){ shown = !shown; renderRev(); };
+  if (shown){
+    $("no").onclick = function(){
+      slideAndAdvance("slide-left", function(){
+        cur.box = 0; cur.fails = (cur.fails||0) + 1; cur.due = today; queue.push(cur.id); save(); feta = true; renderManager(); next();
+      });
+    };
+    $("si").onclick = function(){
+      slideAndAdvance("slide-right", function(){
+        cur.box = Math.min(4, cur.box + 1); if (cur.box >= 3) cur.fails = 0; cur.due = addDays(INT[cur.box]); save(); feta = true; renderManager(); next();
+      });
+    };
+  } else {
+    $("sh").onclick = function(){ shown = true; renderRev(); };
+  }
+}
+
+document.addEventListener("keydown", function(e){
+  if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+  if (!cur) return;
+  if (e.code === "Space"){ e.preventDefault(); shown = !shown; renderRev(); }
+  if (shown && e.key === "1" && $("no")) $("no").click();
+  if (shown && e.key === "2" && $("si")) $("si").click();
+});
+
+$("subj-filter").onchange = startQueue;
+
+$("add").onclick = function(){
+  var q = $("q").value.trim(), a = $("a").value.trim();
+  if (!q || !a) return;
+  S.cards.push({id:id(), subj:$("card-subj").value, q:q, a:a, m:$("m").value.trim(), box:0, due:today});
+  save();
+  $("q").value = $("a").value = $("m").value = "";
+  startQueue();
+  renderManager();
+};
+
+$("impb").onclick = function(){
+  var n = 0, bad = 0, subj = $("card-subj").value;
+  $("imp").value.split(/\r?\n/).forEach(function(l){
+    l = l.replace(/^[-*•\d.)\s]+/, "").trim();
+    if (!l) return;
+    var p = l.split(/\t|;/).map(function(x){ return x.trim(); });
+    if (p.length < 2 || !p[0] || !p[1]){ bad++; return; }
+    S.cards.push({id:id(), subj:subj, q:p[0], a:p[1], m:p[2]||"", box:0, due:today});
+    n++;
+  });
+  if (n){ save(); $("imp").value = ""; startQueue(); renderManager(); }
+  $("impm").textContent = n ? "🎉 " + n + " targetes afegides a " + subj + (bad ? " · " + bad + " línies ignorades" : "") + "!" : "Enganxa primer les línies generades per Claude (format: pregunta;resposta;truc).";
+};
+
+function _renderManagerBase(){
+  var q = $("search-cards").value.trim().toLowerCase();
+  var list = S.cards.filter(function(c){
+    return !q || (c.q + " " + c.a + " " + (c.subj||"")).toLowerCase().includes(q);
+  });
+  $("cards-list").innerHTML = list.length ? list.map(function(c){
+    return '<div class="c-item"><div class="c-item-top"><div><span class="tag">' + esc(c.subj||"General") + '</span> <strong>' + esc(c.q) + '</strong><div style="color:var(--mute);margin-top:3px">' + esc(c.a) + '</div></div>' +
+      '<div class="row" style="gap:4px;flex-wrap:nowrap"><button class="sm" data-ed="'+c.id+'" title="Editar">✎</button><button class="sm" data-del="'+c.id+'" title="Eliminar">✕</button></div></div></div>';
+  }).join("") : '<p class="empty">Cap targeta trobada.</p>';
+
+  document.querySelectorAll("#cards-list [data-del]").forEach(function(b){
+    b.onclick = function(){
+      S.cards = S.cards.filter(function(c){ return c.id !== b.dataset.del; });
+      save(); startQueue(); renderManager();
+    };
+  });
+  document.querySelectorAll("#cards-list [data-ed]").forEach(function(b){
+    b.onclick = function(){
+      var c = S.cards.find(function(x){ return x.id === b.dataset.ed; });
+      if (!c) return;
+      var item = b.closest(".c-item");
+      item.innerHTML = '<div style="display:grid;gap:6px"><textarea id="e-q" aria-label="Pregunta"></textarea><textarea id="e-a" aria-label="Resposta"></textarea><input id="e-m" placeholder="Truc (opcional)"><div class="row"><button class="sm p" id="e-ok">Desar</button><button class="sm" id="e-no">Cancel·lar</button></div></div>';
+      $("e-q").value = c.q; $("e-a").value = c.a; $("e-m").value = c.m || "";
+      $("e-no").onclick = renderManager;
+      $("e-ok").onclick = function(){
+        var nq = $("e-q").value.trim(), na = $("e-a").value.trim();
+        if (!nq || !na) return;
+        c.q = nq; c.a = na; c.m = $("e-m").value.trim();
+        if (c.m) c.mDone = true;
+        save(); startQueue(); renderManager();
+      };
+    };
+  });
+}
+function renderManager(){
+  _renderManagerBase();
+  renderRebels();
+  renderKpis();
+  renderPlan();
+  renderExNote();
+}
+$("search-cards").oninput = renderManager;
+
+/* Pomodoro + Campaneta + So Ambient */
+var mode = "f", left = S.pomo.fMin * 60, tm = null, endAt = 0;
+if (S.pomo.d !== today){ S.pomo.d = today; S.pomo.n = 0; save(); }
+
+function playChime(){
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach(function(freq, i){
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i*0.18);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i*0.18 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i*0.18 + 1.1);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i*0.18);
+      osc.stop(ctx.currentTime + i*0.18 + 1.15);
+    });
+  } catch(e) {}
+}
+
+var noiseCtx = null, noiseNode = null;
+$("noise-btn").onclick = function(){
+  if (noiseNode){
+    noiseNode.disconnect(); noiseCtx.close(); noiseNode = null; noiseCtx = null;
+    $("noise-btn").classList.remove("active");
+    return;
+  }
+  try {
+    noiseCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var bufSize = 2 * noiseCtx.sampleRate, buf = noiseCtx.createBuffer(1, bufSize, noiseCtx.sampleRate);
+    var out = buf.getChannelData(0), lastOut = 0;
+    for (var i=0; i<bufSize; i++){
+      var white = Math.random()*2 - 1;
+      out[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = out[i];
+      out[i] *= 0.45;
+    }
+    noiseNode = noiseCtx.createBufferSource();
+    noiseNode.buffer = buf; noiseNode.loop = true;
+    noiseNode.connect(noiseCtx.destination);
+    noiseNode.start(0);
+    $("noise-btn").classList.add("active");
+  } catch(e) {}
+};
+
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function pr(){
+  $("clock").textContent = fmt(left);
+  $("mode").textContent = mode === "f" ? "Concentració · " + S.pomo.fMin + " min" : "Descans · " + S.pomo.bMin + " min";
+  $("pc").textContent = "Sessions completades avui: " + S.pomo.n;
+  document.title = (tm ? fmt(left) + " · " : "") + "El meu tauler d’estudi";
+}
+function tick(){
+  left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+  if (left <= 0){
+    playChime();
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e) {}
+    if (mode === "f"){
+      S.pomo.n++; save(); celebrate(); renderKpis();
+      mode = "d"; left = S.pomo.bMin * 60;
+    } else {
+      mode = "f"; left = S.pomo.fMin * 60;
+    }
+    endAt = Date.now() + left * 1000;
+  }
+  pr();
+}
+document.addEventListener("visibilitychange", function(){ if (tm) tick(); });
+$("go").onclick = function(){
+  if (tm){ tick(); clearInterval(tm); tm = null; $("go").textContent = "Continuar"; }
+  else { endAt = Date.now() + left * 1000; tm = setInterval(tick, 500); $("go").textContent = "Pausa"; }
+  pr();
+};
+$("rs").onclick = function(){
+  clearInterval(tm); tm = null; mode = "f"; left = S.pomo.fMin * 60;
+  $("go").textContent = "Començar"; pr();
+};
+document.querySelectorAll("[data-p]").forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll("[data-p],#p-custom").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    var parts = b.dataset.p.split(",");
+    S.pomo.fMin = +parts[0]; S.pomo.bMin = +parts[1];
+    save(); $("rs").click();
+  };
+});
+$("p-custom").onclick = function(){
+  var c = $("p-cf");
+  c.style.display = c.style.display === "none" ? "inline-flex" : "none";
+  $("p-f").value = S.pomo.fMin;
+  $("p-b").value = S.pomo.bMin;
+};
+$("p-ok").onclick = function(){
+  var f = parseInt($("p-f").value, 10);
+  var b = parseInt($("p-b").value, 10);
+  if (f > 0 && b > 0){
+    $("p-cf").style.display = "none";
+    document.querySelectorAll("[data-p]").forEach(function(x){ x.classList.remove("active"); });
+    $("p-custom").classList.add("active");
+    S.pomo.fMin = f; S.pomo.bMin = b;
+    save(); $("rs").click();
+  }
+};
+pr();
+
+/* Exàmens (Llista + Calendari) */
+var calDate = new Date();
+var selectedCalDay = null;
+
+function renderEx(){
+  S.exams.sort(function(a,b){ return a.d < b.d ? -1 : 1; });
+  var hidePast = $("hide-past").checked;
+  var visible = S.exams.filter(function(e){
+    var n = Math.round((new Date(e.d+"T00:00") - new Date(today+"T00:00"))/864e5);
+    return !hidePast || n >= 0;
+  });
+  $("el").innerHTML = visible.length ? visible.map(function(e){
+    var n = Math.round((new Date(e.d+"T00:00") - new Date(today+"T00:00"))/864e5);
+    var t = n < 0 ? "fet" : n === 0 ? "AVUI!" : n === 1 ? "demà" : "d’aquí " + n + " dies";
+    var cls = n >= 0 && n <= 5 ? "days urgent" : n > 5 && n <= 14 ? "days soon" : "days";
+    var dateFmt = e.d.split("-").reverse().join("/");
+    return '<li><span><strong>' + esc(e.n) + '</strong><span class="ex-meta">' + dateFmt + (e.info ? " · " + esc(e.info) : "") + '</span></span>' +
+      '<span class="' + cls + '" style="flex:none">' + t + '</span>' +
+      '<button class="x" data-i="' + e.id + '" aria-label="Eliminar">✕</button></li>';
+  }).join("") : '<li class="empty" style="border:0;padding:0">Cap examen pendent visible.</li>';
+
+  document.querySelectorAll("#el .x").forEach(function(b){
+    b.onclick = function(){
+      S.exams = S.exams.filter(function(e){ return e.id !== b.dataset.i; });
+      save(); renderEx(); renderCal(); renderKpis(); renderPlan(); renderSobres();
+    };
+  });
+}
+
+function renderCal(){
+  var y = calDate.getFullYear(), m = calDate.getMonth();
+  var mesos = ["Gener","Febrer","Març","Abril","Maig","Juny","Juliol","Agost","Setembre","Octubre","Novembre","Desembre"];
+  var firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+  var daysInMonth = new Date(y, m+1, 0).getDate();
+  var html = '<div class="cal-head"><button class="sm" id="cal-prev">◀</button><span>' + mesos[m] + ' ' + y + '</span><button class="sm" id="cal-next">▶</button></div>' +
+    '<div class="cal-grid"><div class="cal-dow">Dl</div><div class="cal-dow">Dt</div><div class="cal-dow">Dc</div><div class="cal-dow">Dj</div><div class="cal-dow">Dv</div><div class="cal-dow">Ds</div><div class="cal-dow">Dg</div>';
+  for (var i=0; i<firstDay; i++) html += '<div class="cal-day empty"></div>';
+  for (var d=1; d<=daysInMonth; d++){
+    var ds = y + "-" + String(m+1).padStart(2,"0") + "-" + String(d).padStart(2,"0");
+    var exs = S.exams.filter(function(e){ return e.d === ds; });
+    var cls = "cal-day" + (ds === today ? " today" : "") + (exs.length ? " has-ex" : "");
+    html += '<div class="' + cls + '" data-ds="' + ds + '">' + d + '</div>';
+  }
+  html += '</div>';
+
+  if (selectedCalDay) {
+    var dayExs = S.exams.filter(function(e){ return e.d === selectedCalDay; });
+    if (dayExs.length) {
+      var dFmt = selectedCalDay.split("-").reverse().join("/");
+      html += '<div class="cal-detail"><strong>📅 ' + dFmt + ':</strong><br>' +
+        dayExs.map(function(e){ return "• " + esc(e.n) + (e.info ? " (" + esc(e.info) + ")" : ""); }).join("<br>") + '</div>';
+    }
+  } else {
+    html += '<p class="stats" style="margin:10px 0 0;font-size:.82rem">Toca un dia marcat en groc per veure els detalls de l\'examen.</p>';
+  }
+
+  $("ex-cal-view").innerHTML = html;
+  $("cal-prev").onclick = function(){ selectedCalDay = null; calDate.setMonth(calDate.getMonth()-1); renderCal(); };
+  $("cal-next").onclick = function(){ selectedCalDay = null; calDate.setMonth(calDate.getMonth()+1); renderCal(); };
+  document.querySelectorAll("#ex-cal-view .has-ex").forEach(function(el){
+    el.onclick = function(){ selectedCalDay = el.dataset.ds; renderCal(); };
+  });
+}
+
+$("v-list").onclick = function(){
+  $("v-list").classList.add("active"); $("v-cal").classList.remove("active");
+  $("ex-list-view").style.display = ""; $("ex-cal-view").style.display = "none";
+};
+$("v-cal").onclick = function(){
+  $("v-cal").classList.add("active"); $("v-list").classList.remove("active");
+  $("ex-list-view").style.display = "none"; $("ex-cal-view").style.display = "";
+  renderCal();
+};
+$("hide-past").onchange = renderEx;
+var rstT = null;
+$("reset-ex-4t").onclick = function(){
+  var rb = $("reset-ex-4t");
+  if (!rstT){
+    rb.textContent = "Segur? Clica un altre cop";
+    rstT = setTimeout(function(){ rstT = null; rb.textContent = "↻ Carregar exàmens 4t"; }, 4000);
+    return;
+  }
+  clearTimeout(rstT); rstT = null; rb.textContent = "↻ Carregar exàmens 4t";
+  S.exams = EXAMS_4T_OFICIALS.slice();
+  save(); renderEx(); renderCal(); renderKpis(); renderPlan(); renderSobres();
+};
+$("ea").onclick = function(){
+  var n = $("en").value.trim(), d = $("ed").value, info = $("eh").value.trim();
+  if (!n || !d) return;
+  S.exams.push({id:id(), n:n, d:d, info:info});
+  save(); $("en").value = ""; $("eh").value = ""; renderEx(); renderCal(); renderKpis(); renderPlan(); renderSobres();
+};
+
+/* Objectius */
+function renderG(){
+  var ok = S.goals.filter(function(g){ return g.x; }).length, tot = S.goals.length;
+  $("gb").style.width = (tot ? ok/tot*100 : 0) + "%";
+  $("gs").textContent = tot ? ok + " de " + tot + " completats" + (ok === tot ? " · Setmana perfecta! 🎉" : "") : "Escriu què vols aconseguir aquesta setmana.";
+  $("gl").innerHTML = S.goals.map(function(g){
+    return '<li><input type="checkbox" data-i="' + g.id + '" ' + (g.x ? "checked" : "") + ' aria-label="Completat">' +
+      '<span class="' + (g.x ? "done" : "") + '">' + esc(g.t) + '</span>' +
+      '<button class="x" data-d="' + g.id + '" aria-label="Eliminar">✕</button></li>';
+  }).join("");
+  document.querySelectorAll("#gl input").forEach(function(c){
+    c.onchange = function(){
+      var item = S.goals.find(function(g){ return g.id === c.dataset.i; });
+      if (item) item.x = c.checked;
+      save(); renderG();
+      if (c.checked && S.goals.length && S.goals.every(function(g){ return g.x; })) celebrate();
+    };
+  });
+  document.querySelectorAll("#gl .x").forEach(function(b){
+    b.onclick = function(){ S.goals = S.goals.filter(function(g){ return g.id !== b.dataset.d; }); save(); renderG(); };
+  });
+}
+$("ga").onclick = function(){
+  var t = $("gn").value.trim(); if (!t) return;
+  S.goals.push({id:id(), t:t, x:false});
+  save(); $("gn").value = ""; renderG();
+};
+$("gn").onkeydown = function(e){ if (e.key === "Enter") $("ga").click(); };
+$("gr").onclick = function(){
+  S.goals = S.goals.filter(function(g){ return !g.x; });
+  save(); renderG();
+};
+
+/* Mode test */
+var T = null;
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function testPool(){
+  var f = $("t-subj").value;
+  return f === "ALL" ? S.cards : S.cards.filter(function(c){ return (c.subj || "General") === f; });
+}
+function startTest(){
+  var pool = testPool(), n = Math.min(+$("t-n").value, pool.length);
+  var qs = shuffle(pool.slice()).slice(0, n).map(function(c){
+    var sj = c.subj || "General";
+    var ok = S.cards.filter(function(x){ return x.id !== c.id && x.a !== c.a; });
+    var d = shuffle(ok.filter(function(x){ return (x.subj||"General") === sj; })).concat(shuffle(ok.filter(function(x){ return (x.subj||"General") !== sj; })));
+    var seen = {}, opts = [];
+    d.forEach(function(x){ if (opts.length < 3 && !seen[x.a]){ seen[x.a] = 1; opts.push(x.a); } });
+    return opts.length < 3 ? null : {id:c.id, q:c.q, a:c.a, m:c.m, o:shuffle(opts.concat([c.a]))};
+  }).filter(Boolean);
+  if (!qs.length){ T = null; $("t-box").innerHTML = '<p class="empty">Necessites almenys 4 targetes amb respostes diferents per fer un test.</p>'; return; }
+  T = {qs:qs, i:0, ok:0, picked:null};
+  renderTest();
+}
+function renderTest(){
+  var el = $("t-box");
+  if (!T) return;
+  if (T.i >= T.qs.length){
+    var pct = Math.round(T.ok / T.qs.length * 100);
+    el.innerHTML = '<div class="toast">' + T.ok + ' de ' + T.qs.length + ' (' + pct + '%)<br><small style="font-size:.9rem;font-family:Figtree,sans-serif;color:var(--mute)">' + (pct >= 80 ? "Quina màquina! 🦖" : pct >= 50 ? "Bon camí. Repassa les que has fallat." : "Cap problema: les fallades ja són al repàs.") + '</small></div>';
+    if (pct >= 80) celebrate();
+    startQueue();
+    return;
+  }
+  var q = T.qs[T.i], h = '<p class="stats">Pregunta ' + (T.i+1) + ' de ' + T.qs.length + '</p><p style="font-size:1.1rem;margin:0 0 12px"><strong>' + esc(q.q) + '</strong></p>';
+  q.o.forEach(function(o, k){
+    var c = "opt";
+    if (T.picked !== null){ if (o === q.a) c += " ok"; else if (k === T.picked) c += " ko"; }
+    h += '<button class="' + c + '" data-k="' + k + '"' + (T.picked !== null ? " disabled" : "") + '>' + esc(o) + '</button>';
+  });
+  if (T.picked !== null){
+    h += (q.m ? '<div class="tip">💡 ' + esc(q.m) + '</div>' : '') + '<button class="p" id="t-next" style="margin-top:10px">' + (T.i+1 < T.qs.length ? "Següent" : "Veure resultat") + '</button>';
+  }
+  el.innerHTML = h;
+  el.querySelectorAll(".opt").forEach(function(b){
+    b.onclick = function(){
+      if (T.picked !== null) return;
+      var k = +b.dataset.k; T.picked = k;
+      if (q.o[k] === q.a) T.ok++;
+      else {
+        var c = S.cards.find(function(x){ return x.id === q.id; });
+        if (c){ c.fails = (c.fails||0) + 1; c.box = 0; c.due = today; save(); renderManager(); }
+      }
+      renderTest();
+    };
+  });
+  if ($("t-next")) $("t-next").onclick = function(){ T.i++; T.picked = null; renderTest(); };
+}
+$("t-go").onclick = startTest;
+
+/* Targetes rebels */
+var showResolvedRebels = false;
+function renderRebels(){
+  var allRebels = S.cards.filter(function(c){ return (c.fails||0) >= 3; });
+  var pendingRebels = allRebels.filter(function(c){ return !(c.mDone && c.m); });
+  var resolvedRebels = allRebels.filter(function(c){ return !!(c.mDone && c.m); });
+  var shownList = showResolvedRebels ? allRebels : pendingRebels;
+
+  var tgl = $("rb-toggle-done");
+  if (resolvedRebels.length){
+    tgl.style.display = "";
+    tgl.textContent = showResolvedRebels ? "Amagar resoltes (" + resolvedRebels.length + ")" : "Veure resoltes (" + resolvedRebels.length + ")";
+  } else {
+    tgl.style.display = "none";
+    showResolvedRebels = false;
+  }
+
+  if (!allRebels.length){
+    $("rb-info").textContent = "Cap targeta rebel de moment. Quan una es falli 3 cops, apareixerà aquí per inventar-hi un truc.";
+  } else if (!pendingRebels.length && !showResolvedRebels){
+    $("rb-info").textContent = "Tot al dia! Ja has posat truc a les " + resolvedRebels.length + " targetes rebels (continuen marcades i les pots revisar quan vulguis).";
+  } else {
+    $("rb-info").textContent = pendingRebels.length + " pendents de truc · " + resolvedRebels.length + " amb truc desat. En desar-lo s'arxiva d'aquí per estalviar espai, però continua marcada com a rebel.";
+  }
+
+  $("rb-list").innerHTML = shownList.map(function(c){
+    var isRes = !!(c.mDone && c.m);
+    return '<div class="c-item"><div class="c-item-top" style="margin-bottom:4px"><div><span class="tag">' + esc(c.subj||"General") + '</span>' +
+      (isRes ? ' <span class="tag" style="background:rgba(36,143,107,.18)">✓ Truc desat</span>' : '') +
+      '</div>' + (isRes ? '<button class="sm" data-reopen="' + c.id + '">Editar truc</button>' : '') + '</div>' +
+      '<strong>' + esc(c.q) + '</strong><div style="color:var(--mute);margin:3px 0 8px">' + esc(c.a) + '</div>' +
+      (!isRes ? '<div class="row"><input data-m="' + c.id + '" placeholder="El teu truc per recordar-ho…" aria-label="Truc"><button class="sm p" data-sv="' + c.id + '">Desar truc</button></div>' : '<div class="tip">💡 ' + esc(c.m) + '</div>') + '</div>';
+  }).join("");
+
+  shownList.forEach(function(c){
+    if (!(c.mDone && c.m)){
+      var inp = document.querySelector('#rb-list [data-m="' + c.id + '"]');
+      if (inp) inp.value = c.m || "";
+    }
+  });
+  document.querySelectorAll("#rb-list [data-sv]").forEach(function(b){
+    b.onclick = function(){
+      var c = S.cards.find(function(x){ return x.id === b.dataset.sv; });
+      var inp = document.querySelector('#rb-list [data-m="' + b.dataset.sv + '"]');
+      if (!c || !inp) return;
+      var val = inp.value.trim();
+      c.m = val;
+      if (val) c.mDone = true;
+      save();
+      renderRebels();
+      renderRev();
+    };
+  });
+  document.querySelectorAll("#rb-list [data-reopen]").forEach(function(b){
+    b.onclick = function(){
+      var c = S.cards.find(function(x){ return x.id === b.dataset.reopen; });
+      if (!c) return;
+      c.mDone = false;
+      save();
+      renderRebels();
+    };
+  });
+}
+$("rb-toggle-done").onclick = function(){
+  showResolvedRebels = !showResolvedRebels;
+  renderRebels();
+};
+
+/* Sobres Obre quan… */
+var openSo = -1;
+function renderSobres(){
+  var hasT = S.exams.some(function(e){ return e.d === addDays(1); });
+  var hasD = S.exams.some(function(e){ return e.d === today || e.d === addDays(-1); });
+  $("so-grid").innerHTML = SOBRES.map(function(s, i){
+    var g = (s.k === "dema" && hasT) || (s.k === "fet" && hasD);
+    return '<button class="so' + (g ? " glow" : "") + (openSo === i ? " active" : "") + '" data-i="' + i + '"><span style="font-size:1.6rem">' + s.ico + '</span><strong>Obre quan…</strong><span>' + esc(s.t) + '</span>' + (g ? '<small style="color:var(--mute)">✨ És el moment</small>' : "") + '</button>';
+  }).join("");
+  $("so-letter").innerHTML = openSo >= 0 ? '<div class="letter">' + esc(SOBRES[openSo].txt) + '<div style="margin-top:8px;color:var(--mute)">— ' + esc(DE) + '</div></div>' : "";
+  document.querySelectorAll("#so-grid .so").forEach(function(b){
+    b.onclick = function(){
+      var i = +b.dataset.i; openSo = (openSo === i ? -1 : i);
+      if (openSo >= 0 && SOBRES[i].k === "fet") celebrate();
+      renderSobres();
+    };
+  });
+}
+
+/* Casos clínics */
+var CASES_BASE = [
+ {s:"Cardiologia", h:"Home de 58 anys, dolor toràcic opressiu, ST elevat a II, III i aVF",
+  c:"Home de 58 anys, fumador i hipertens, arriba a urgències amb 40 minuts de dolor toràcic opressiu irradiat al braç esquerre i sudoració freda. TA 130/80, FC 70. L’ECG mostra elevació del ST a II, III i aVF amb descens especular a I i aVL.",
+  q1:"Quin és el diagnòstic més probable?", o1:["Infart agut de miocardi amb elevació del ST inferior","Pericarditis aguda","Dissecció aòrtica","Embòlia pulmonar"],
+  r1:"L’elevació del ST a cares inferiors amb descens especular indica un IAMEST inferior (típicament coronària dreta). A la pericarditis l’elevació és difusa i còncava, amb descens del PR.",
+  q2:"Quina és l’actuació prioritària?", o2:["Angioplàstia primària urgent i doble antiagregació","Alta amb AINE i control ambulatori","Esperar troponines seriades abans de decidir","Anticoagulació i TC toràcic per descartar embòlia"],
+  r2:"A l’IAMEST el temps és miocardi: reperfusió urgent, preferentment angioplàstia primària, amb doble antiagregació i anticoagulació. No s’esperen les troponines.",
+  k:"ST elevat + clínica isquèmica = reperfusió urgent, sense esperar troponines. Cares inferiors (II, III, aVF) = coronària dreta."},
+ {s:"Digestiu", h:"Dona de 28 anys amb diarrea sanguinolenta crònica i tenesme",
+  c:"Dona de 28 anys amb 6 setmanes de diarrea amb sang i moc, urgència defecatòria, tenesme i dolor abdominal baix. Afebril i hemodinàmicament estable. La colonoscòpia mostra mucosa eritematosa i friable, amb lesions contínues que comencen al recte.",
+  q1:"Quin és el diagnòstic més probable?", o1:["Colitis ulcerosa","Malaltia de Crohn","Colitis isquèmica","Síndrome de l’intestí irritable"],
+  r1:"L’afectació contínua des del recte i limitada a la mucosa és típica de la colitis ulcerosa. El Crohn dona lesions salteades i transmurals, amb fístules i afectació perianal.",
+  q2:"Quin tractament inicial és el més adequat en un brot lleu-moderat?", o2:["Aminosalicilats (mesalazina) tòpics i/o orals","Antibiòtics de llarga durada","Colectomia urgent","Dieta i només observació"],
+  r2:"En brots lleus-moderats la primera línia són els 5-ASA; s’hi afegeixen corticoides si no hi ha resposta. La colectomia urgent es reserva per a la colitis greu refractària o el megacòlon tòxic.",
+  k:"Continu des del recte + mucosa = colitis ulcerosa → 5-ASA. Complicació greu: megacòlon tòxic."},
+ {s:"Obstetrícia i Ginecologia", h:"Gestant de 34 setmanes amb TA 165/110, cefalea i proteïnúria",
+  c:"Gestant primípara de 34 setmanes amb cefalea intensa, fosfens i dolor epigàstric. TA 165/110 mmHg confirmada, reflexos vius i proteïnúria (+++) a la tira reactiva. Era normotensa abans de l’embaràs.",
+  q1:"Quin és el diagnòstic més probable?", o1:["Preeclàmpsia amb criteris de gravetat","Hipertensió crònica","Hipertensió gestacional sense gravetat","Migranya amb aura"],
+  r1:"Hipertensió de nova aparició passada la setmana 20 amb proteïnúria i símptomes neurològics o epigàstrics és preeclàmpsia greu.",
+  q2:"Quina és l’actuació més adequada?", o2:["Ingrés, sulfat de magnesi, antihipertensiu i valorar finalitzar la gestació","Repòs a domicili i control en una setmana","Diürètics i dieta sense sal","Tractar amb un IECA per controlar la tensió"],
+  r2:"El sulfat de magnesi prevé l’eclàmpsia; la TA greu es tracta amb labetalol, nifedipina o hidralazina. El tractament definitiu és el part, valorat segons edat gestacional i gravetat. Els IECA estan contraindicats a l’embaràs.",
+  k:"Preeclàmpsia greu: magnesi per prevenir l’eclàmpsia, antihipertensiu i valorar el part. Mai IECA."},
+ {s:"Reumatologia", h:"Home de 24 anys amb lumbàlgia inflamatòria i HLA-B27 positiu",
+  c:"Home de 24 anys amb 8 mesos de dolor lumbar d’inici insidiós que millora amb l’exercici i empitjora amb el repòs, rigidesa matinal de més de 45 minuts i dolor alternant a les natges. Va tenir un episodi d’uveïtis anterior. HLA-B27 positiu i sacroiliïtis a la ressonància.",
+  q1:"Quin és el diagnòstic més probable?", o1:["Espondiloartritis axial (espondilitis anquilosant)","Hèrnia discal lumbar","Artritis reumatoide","Lumbàlgia mecànica inespecífica"],
+  r1:"Dolor inflamatori (millora amb el moviment), edat jove, sacroiliïtis, uveïtis i HLA-B27 apunten a espondiloartritis axial.",
+  q2:"Quin és el tractament de primera línia?", o2:["AINE a dosi plena i exercici físic regular","Metotrexat com a primera elecció","Corticoides orals a llarg termini","Repòs absolut al llit"],
+  r2:"Primera línia: AINE i exercici. Si no hi ha resposta adequada, s’indiquen biològics (anti-TNF o anti-IL-17). Els FAME clàssics no funcionen en la forma axial.",
+  k:"Lumbàlgia inflamatòria + sacroiliïtis + HLA-B27 → AINE i exercici; si falla, biològic."},
+ {s:"Oftalmologia Clínica", h:"Dona de 65 anys amb ull vermell dolorós, halos i cefalea",
+  c:"Dona de 65 anys hipermètrop amb dolor ocular intens, ull vermell, visió borrosa amb halos al voltant dels llums, cefalea i nàusees que han començat al vespre en una sala poc il·luminada. Pupil·la en midriasi mitjana poc reactiva, còrnia edematosa i globus ocular dur a la palpació.",
+  q1:"Quin és el diagnòstic més probable?", o1:["Glaucoma agut d’angle tancat","Conjuntivitis bacteriana","Uveïtis anterior aguda","Queratitis herpètica"],
+  r1:"Ull vermell dolorós amb halos, midriasi mitjana arreactiva, còrnia edematosa i globus dur és el quadre típic d’angle tancat, precipitat per la midriasi.",
+  q2:"Quina és l’actuació urgent?", o2:["Baixar la pressió intraocular i fer una iridotomia làser","Col·liri de corticoide i control en una setmana","Midriàtics per alleujar el dolor","Pegat ocular i antibiòtic tòpic"],
+  r2:"Cal baixar la PIO ràpidament (acetazolamida, betabloquejants tòpics, pilocarpina) i després resoldre el bloqueig pupil·lar amb iridotomia làser, també a l’ull contralateral. Els midriàtics estan contraindicats.",
+  k:"Ull dolorós amb midriasi mitjana + còrnia edematosa = tancament d’angle: baixar la PIO i iridotomia. Mai midriàtics."}
+];
+function allCases(){ return CASES_BASE.concat(Array.isArray(S.customCases) ? S.customCases : []); }
+function isValidCase(r){
+  return r && typeof r === "object" &&
+    [r.c, r.q1, r.q2, r.r1, r.r2, r.k, r.h].every(function(x){ return typeof x === "string" && x.trim().length > 0; }) &&
+    Array.isArray(r.o1) && r.o1.length === 4 &&
+    Array.isArray(r.o2) && r.o2.length === 4;
+}
+function parseClaudeCases(rawText, fallbackSubj){
+  var clean = rawText.replace(/```json\s*/gi, "").replace(/```\s*/g, "").trim();
+  if (!clean) return [];
+  var items = [];
+  try {
+    var parsed = JSON.parse(clean);
+    items = Array.isArray(parsed) ? parsed : [parsed];
+  } catch(e) {
+    clean.split(/\r?\n/).forEach(function(line){
+      var t = line.trim();
+      if (!t) return;
+      try {
+        var obj = JSON.parse(t);
+        if (Array.isArray(obj)) items = items.concat(obj);
+        else items.push(obj);
+      } catch(e2) {}
+    });
+  }
+  return items.filter(isValidCase).map(function(r){
+    var sj = (typeof r.s === "string" && ASSIGNATURES_4T.indexOf(r.s.trim()) >= 0) ? r.s.trim() : (fallbackSubj || "General");
+    return {
+      s: sj,
+      h: r.h.trim(),
+      c: r.c.trim(),
+      q1: r.q1.trim(),
+      o1: r.o1.map(function(x){ return String(x).trim(); }),
+      r1: r.r1.trim(),
+      q2: r.q2.trim(),
+      o2: r.o2.map(function(x){ return String(x).trim(); }),
+      r2: r.r2.trim(),
+      k: r.k.trim(),
+      ia: true
+    };
+  });
+}
+
+$("cs-imp-btn").onclick = function(){
+  var sj = $("cs-subj").value;
+  var added = parseClaudeCases($("cs-imp").value, sj);
+  if (!added.length){
+    $("cs-imp-msg").textContent = "No s’ha detectat cap cas amb el format JSON esperat. Revisa que tingui c, h, q1, o1 (4 opcions), r1, q2, o2 (4 opcions), r2 i k.";
+    return;
+  }
+  if (!Array.isArray(S.customCases)) S.customCases = [];
+  added.forEach(function(c){ S.customCases.push(c); });
+  save();
+  $("cs-imp").value = "";
+  $("cs-imp-msg").textContent = "✓ " + added.length + (added.length === 1 ? " cas importat i desat!" : " casos importats i desats!");
+  newCase(added[added.length - 1], true);
+};
+
+var CS = null;
+function newCase(c, ia){ CS = {c:c, step:0, sel:null, ok:0, ia:!!(ia || c.ia), o:[shuffle(c.o1.slice()), shuffle(c.o2.slice())]}; renderCase(); }
+function nextCase(){ var pool = allCases().filter(function(x){ return !CS || x !== CS.c; }); var pick = pool[Math.floor(Math.random()*pool.length)]; newCase(pick, !!(pick && pick.ia)); }
+function renderCase(){
+  var el = $("cs-box");
+  if (!CS){ el.innerHTML = '<p class="empty">Prem «Cas aleatori»: llegeix el pacient, decideix el diagnòstic i després l’actuació.</p>'; return; }
+  var c = CS.c, i = CS.step;
+  var h = '<p><span class="tag">' + esc(c.s) + '</span>' + (CS.ia ? ' <span class="tag">✨ Generat amb Claude: contrasta’l amb els apunts</span>' : '') + '</p><div class="cs-tip" style="margin:8px 0 14px">' + esc(c.c) + '</div>';
+  if (i < 2){
+    var right = i ? c.o2[0] : c.o1[0];
+    h += '<p><strong>' + esc(i ? c.q2 : c.q1) + '</strong></p>';
+    CS.o[i].forEach(function(o, k){
+      var cl = "opt"; if (CS.sel !== null){ if (o === right) cl += " ok"; else if (k === CS.sel) cl += " ko"; }
+      h += '<button class="' + cl + '" data-k="' + k + '"' + (CS.sel !== null ? " disabled" : "") + '>' + esc(o) + '</button>';
+    });
+    if (CS.sel !== null) h += '<div class="cs-tip">' + esc(i ? c.r2 : c.r1) + '</div><button class="p" id="cs-next" style="margin-top:10px">' + (i ? "Veure resum" : "Següent pregunta") + '</button>';
+  } else {
+    h += '<p><strong>' + esc(c.o1[0]) + '</strong> → ' + esc(c.o2[0]) + '</p><div class="cs-tip">' + esc(c.k) + '</div><p class="stats" style="margin-top:8px">Encerts: ' + CS.ok + ' de 2</p><div class="row"><button class="p" id="cs-card">Guardar com a targeta</button><button id="cs-again">Un altre cas</button></div><p class="stats" id="cs-msg" aria-live="polite" style="margin:6px 0 0"></p>';
+  }
+  el.innerHTML = h;
+  el.querySelectorAll(".opt").forEach(function(b){
+    b.onclick = function(){ if (CS.sel !== null) return; CS.sel = +b.dataset.k; if (CS.o[CS.step][CS.sel] === (CS.step ? c.o2[0] : c.o1[0])) CS.ok++; renderCase(); };
+  });
+  if ($("cs-next")) $("cs-next").onclick = function(){ CS.step++; CS.sel = null; renderCase(); if (CS.step === 2 && CS.ok === 2) celebrate(); };
+  if ($("cs-again")) $("cs-again").onclick = nextCase;
+  if ($("cs-card")) $("cs-card").onclick = function(){
+    var sj = ASSIGNATURES_4T.indexOf(c.s) >= 0 ? c.s : "General";
+    S.cards.push({id:id(), subj:sj, q:"Cas: " + c.h + ". Diagnòstic i actuació?", a:c.o1[0] + " → " + c.o2[0], m:c.k, box:0, due:today});
+    save(); startQueue(); renderManager(); $("cs-card").disabled = true; $("cs-msg").textContent = "✓ Targeta afegida a " + sj + ".";
+  };
+}
+$("cs-rand").onclick = nextCase;
+renderCase();
+
+/* Pla d’estudi automàtic */
+function ensurePlan(){ if (!S.plan || typeof S.plan !== "object") S.plan = {}; if (!S.plan.done) S.plan.done = {}; if (!S.plan.blocks) S.plan.blocks = 6; }
+function nrm(x){ return String(x).replace(/\s*\(.*?\)\s*/g, " ").trim().toLowerCase(); }
+function shortN(x){ return String(x).replace(/\s*\(.*?\)\s*/g, " ").trim(); }
+function subjOf(n){
+  var a = nrm(n), L = ASSIGNATURES_4T;
+  return L.find(function(s){ return nrm(s) === a; }) || L.find(function(s){ var b = nrm(s); return b !== "general" && (a.indexOf(b) === 0 || b.indexOf(a) === 0); }) || null;
+}
+function daysTo(d){ return Math.round((new Date(d + "T00:00") - new Date(today + "T00:00")) / 864e5); }
+function buildPlan(){
+  ensurePlan();
+  var up = S.exams.filter(function(e){ return daysTo(e.d) >= 0; }).sort(function(a, b){ return a.d < b.d ? -1 : 1; });
+  var due = S.cards.filter(function(c){ return c.due <= today; }).length, T = [];
+  var exT = up.filter(function(e){ return daysTo(e.d) === 0; });
+  if (exT.length){
+    T.push({k:"hoy", ico:"🎯", t:"Avui és el gran dia: " + shortN(exT[0].n) + ". Només un repàs lleuger, respira i confia en el que ja saps.", go:"memo"});
+    T.push({k:"menja", ico:"🥪", t:"Menja bé i arriba amb temps."});
+    return T;
+  }
+  if (S.exams.some(function(e){ return daysTo(e.d) === -1; })) T.push({k:"sobre", ico:"🎉", t:"Ahir tenies examen: obre el sobre «has acabat un examen» i descansa una mica.", go:"avui"});
+  if (due) T.push({k:"cards", ico:"🧠", t:"Repàs de targetes pendents (" + due + ")", go:"memo"});
+  if (!up.length){ T.push({k:"lliure", ico:"📖", t:"No hi ha exàmens propers: avança temari i crea targetes noves.", go:"memo"}); return T; }
+  var near = up.filter(function(e){ return daysTo(e.d) <= 21; }), foc = (near.length ? near : up.slice(0, 1)).slice(0, 3);
+  var B = S.plan.blocks, w = foc.map(function(e){ return 1 / Math.max(1, daysTo(e.d)); }), sw = w.reduce(function(a, b){ return a + b; }, 0);
+  var al = w.map(function(x){ return Math.max(1, Math.round(B * x / sw)); }), tot = al.reduce(function(a, b){ return a + b; }, 0);
+  while (tot > B && Math.max.apply(null, al) > 1){ al[al.indexOf(Math.max.apply(null, al))]--; tot--; }
+  while (tot < B){ al[0]++; tot++; }
+  foc.forEach(function(e, i){
+    var d = daysTo(e.d), how, go = "memo";
+    if (d === 1) how = "Repàs lleuger: rebels i un test curt. Dorm d’hora.";
+    else if (d <= 3){ how = "Test, casos clínics i targetes rebels."; go = "casos"; }
+    else if (d <= 10) how = "Targetes i test de l’assignatura.";
+    else how = "Estudia apunts i crea targetes noves.";
+    T.push({k:"ex" + i, ico:"📘", subj:subjOf(e.n), go:go, t:shortN(e.n) + " · " + al[i] + (al[i] === 1 ? " pomodoro" : " pomodoros") + " · " + how + " (examen " + (d === 1 ? "demà" : "d’aquí " + d + " dies") + ")"});
+  });
+  T.push({k:"rest", ico:"💧", t:"Pausa de veritat: aigua, menjar i una estona sense pantalles."});
+  return T;
+}
+function renderPlan(){
+  ensurePlan();
+  var T = buildPlan(), done = S.plan.done, pre = today + "|";
+  Object.keys(done).forEach(function(k){ if (k.indexOf(pre) !== 0) delete done[k]; });
+  var n = T.filter(function(t){ return done[pre + t.k]; }).length;
+  $("pl-bar").style.width = (T.length ? n / T.length * 100 : 0) + "%";
+  $("pl-sum").textContent = T.length ? n + " de " + T.length + " fets" + (n === T.length ? " · Dia complet! 🦖" : "") : "";
+  $("pl-blocks").value = S.plan.blocks;
+  $("pl-list").innerHTML = T.map(function(t, i){
+    return '<li><input type="checkbox" data-k="' + t.k + '"' + (done[pre + t.k] ? " checked" : "") + ' aria-label="Fet"><span class="' + (done[pre + t.k] ? "pdone" : "") + '">' + t.ico + ' ' + esc(t.t) + '</span>' + (t.go ? '<button class="sm" data-g="' + i + '">Anar-hi</button>' : "") + '</li>';
+  }).join("");
+  document.querySelectorAll("#pl-list input").forEach(function(c){
+    c.onchange = function(){ done[pre + c.dataset.k] = c.checked; save(); renderPlan(); if (c.checked && T.every(function(t){ return done[pre + t.k]; })) celebrate(); };
+  });
+  document.querySelectorAll("#pl-list [data-g]").forEach(function(b){
+    b.onclick = function(){ var t = T[+b.dataset.g]; if (t.subj){ $("subj-filter").value = t.subj; startQueue(); } goTab(t.go); };
+  });
+}
+$("pl-blocks").onchange = function(){ ensurePlan(); S.plan.blocks = +$("pl-blocks").value; save(); renderPlan(); };
+
+/* Resum (KPIs) */
+function renderKpis(){
+  var due = S.cards.filter(function(c){ return c.due <= today; }).length, reb = S.cards.filter(function(c){ return (c.fails || 0) >= 3; }).length;
+  var up = S.exams.filter(function(e){ return daysTo(e.d) >= 0; }).sort(function(a, b){ return a.d < b.d ? -1 : 1; })[0];
+  var tile = function(v, l){ return '<div class="kpi"><span class="kv">' + esc(String(v)) + '</span><span class="kl">' + esc(l) + '</span></div>'; };
+  $("kpis").innerHTML = tile(due, "targetes per repassar") + tile(reb, "targetes rebels") + tile(up ? (daysTo(up.d) === 0 ? "Avui" : daysTo(up.d) + " d") : "—", up ? shortN(up.n) : "cap examen proper") + tile(S.pomo && S.pomo.d === today ? S.pomo.n : 0, "pomodoros avui");
+}
+
+/* Pestanyes */
+var TABS = ["avui", "pla", "memo", "test", "casos"];
+function setTab(t){
+  if (TABS.indexOf(t) < 0) t = "avui";
+  document.body.setAttribute("data-tab", t);
+  document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("active", b.dataset.t === t); b.setAttribute("aria-current", b.dataset.t === t ? "page" : "false"); });
+  renderKpis(); renderPlan(); window.scrollTo(0, 0);
+}
+function goTab(t){ if (location.hash.slice(1) === t) setTab(t); else location.hash = t; }
+document.querySelectorAll("#tabs button").forEach(function(b){ b.onclick = function(){ goTab(b.dataset.t); }; });
+window.addEventListener("hashchange", function(){ setTab(location.hash.slice(1)); });
+setTab(location.hash.slice(1));
+
+/* Benvinguda, exemples i ajuda */
+function showWelcome(v){ $("welcome").hidden = !v; }
+$("welcome-ok").onclick = function(){ S.welcomeSeen = true; save(); showWelcome(false); };
+$("help-btn").onclick = function(){ showWelcome(true); goTab("avui"); window.scrollTo(0, 0); };
+function renderExNote(){
+  var n = S.cards.filter(function(c){ return c.ex; }).length;
+  $("ex-note").style.display = n ? "" : "none";
+  $("ex-n").textContent = n + (n === 1 ? " targeta d’exemple. " : " targetes d’exemple. ");
+}
+$("ex-del").onclick = function(){ S.cards = S.cards.filter(function(c){ return !c.ex; }); save(); startQueue(); renderManager(); };
+
+function refreshAll(){
+  showWelcome(!S.welcomeSeen);
+  renderSobres();
+  renderPlan();
+  renderKpis();
+  startQueue();
+  renderManager();
+  renderEx();
+  renderCal();
+  renderG();
+}
+
+refreshAll();
+</script>
+</body>
+</html>
